@@ -1,59 +1,82 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Heart, Menu, ShoppingBag, User, X } from "lucide-react";
+import { Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { company } from "@/data/company";
 import { navigationLinks } from "@/data/navigation";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
+import { SearchOverlay } from "@/components/navbar/search-bar";
+import { cn } from "@/lib/utils";
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const { itemCount } = useCart();
   const { wishlist } = useWishlist();
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
   return (
-    <header className="border-b border-border bg-white">
+    <header
+      className={cn(
+        "border-b bg-white/90 backdrop-blur-md transition-[border-color,box-shadow] duration-300",
+        scrolled ? "border-border shadow-[0_1px_0_rgba(26,28,30,0.06)]" : "border-transparent"
+      )}
+    >
       <Container>
-        <div className="flex h-14 items-center gap-4 lg:h-16">
-          <Link href="/" className="flex shrink-0 items-center">
+        <div className="flex h-16 items-center gap-6 lg:h-[72px]">
+          <Link href="/" className="flex shrink-0 items-center" aria-label={company.name}>
             <Image
               src="/logo/logo.svg"
               alt={company.name}
               width={220}
               height={44}
               priority
-              className="h-10 w-auto sm:h-11 lg:h-12"
+              className="h-8 w-auto sm:h-9"
             />
           </Link>
 
-          <nav className="hidden flex-1 justify-center lg:flex">
+          <nav className="hidden flex-1 justify-center lg:flex" aria-label="Primary">
             <ul className="flex items-center gap-0.5">
               {navigationLinks.map((link) => (
                 <li
-                  key={link.href}
+                  key={link.href + link.label}
                   className="relative"
                   onMouseEnter={() => link.children && setActiveDropdown(link.label)}
                   onMouseLeave={() => setActiveDropdown(null)}
                 >
                   <Link
                     href={link.href}
-                    className="rounded-lg px-3 py-2 text-sm font-medium text-foreground/85 transition-colors hover:bg-primary/5 hover:text-primary"
+                    className="rounded-sm px-3 py-2 text-[13px] font-medium tracking-wide text-foreground/80 transition-colors hover:text-foreground"
                   >
                     {link.label}
                   </Link>
                   {link.children && activeDropdown === link.label && (
-                    <div className="absolute left-0 top-full z-50 mt-1 min-w-[210px] rounded-xl border border-border bg-white py-1.5 shadow-lg">
+                    <div className="absolute left-0 top-full z-50 min-w-[200px] border border-border bg-white py-2 shadow-sm">
                       {link.children.map((child) => (
                         <Link
                           key={child.href}
                           href={child.href}
-                          className="block px-3 py-2 text-sm text-foreground hover:bg-muted hover:text-primary"
+                          className="block px-4 py-2 text-sm text-foreground/80 hover:bg-muted hover:text-foreground"
                         >
                           {child.label}
                         </Link>
@@ -65,76 +88,108 @@ export function Navbar() {
             </ul>
           </nav>
 
-          <div className="ml-auto flex items-center gap-0.5 sm:gap-1">
-            <Button variant="ghost" size="icon" asChild className="relative h-9 w-9">
+          <div className="ml-auto flex items-center gap-0.5">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-10 w-10"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Search"
+            >
+              <Search className="h-[18px] w-[18px]" />
+            </Button>
+
+            <Button variant="ghost" size="icon" asChild className="h-10 w-10">
+              <Link href="/profile" aria-label="Account">
+                <User className="h-[18px] w-[18px]" />
+              </Link>
+            </Button>
+
+            <Button variant="ghost" size="icon" asChild className="relative h-10 w-10">
               <Link href="/wishlist" aria-label="Wishlist">
                 <Heart className="h-[18px] w-[18px]" />
                 {wishlist.length > 0 && (
-                  <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-[10px] font-bold text-white">
+                  <span className="absolute right-1.5 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-clay px-1 text-[10px] font-semibold text-white">
                     {wishlist.length}
                   </span>
                 )}
               </Link>
             </Button>
 
-            <Button variant="ghost" size="icon" asChild className="h-9 w-9">
-              <Link href="/profile" aria-label="Log in">
-                <User className="h-[18px] w-[18px]" />
-              </Link>
-            </Button>
-
-            <Button variant="ghost" size="icon" asChild className="relative h-9 w-9">
+            <Button variant="ghost" size="icon" asChild className="relative h-10 w-10">
               <Link href="/cart" aria-label="Cart">
                 <ShoppingBag className="h-[18px] w-[18px]" />
                 {itemCount > 0 && (
-                  <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
+                  <span className="absolute right-1.5 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-white">
                     {itemCount}
                   </span>
                 )}
               </Link>
             </Button>
 
-            <Button variant="ghost" size="icon" className="h-9 w-9 lg:hidden" onClick={() => setMobileOpen(!mobileOpen)}>
-              {mobileOpen ? <X className="h-[18px] w-[18px]" /> : <Menu className="h-[18px] w-[18px]" />}
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-10 w-10 lg:hidden"
+              onClick={() => setMobileOpen(true)}
+              aria-label="Open menu"
+            >
+              <Menu className="h-[18px] w-[18px]" />
             </Button>
           </div>
         </div>
       </Container>
 
       {mobileOpen && (
-        <div className="border-t border-border bg-white lg:hidden">
-          <Container className="py-3">
-            <ul className="space-y-0.5">
-              {navigationLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-muted"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {link.label}
-                  </Link>
-                  {link.children && (
-                    <ul className="ml-3 mt-0.5 space-y-0.5 border-l border-border pl-3">
-                      {link.children.map((child) => (
-                        <li key={child.href}>
-                          <Link
-                            href={child.href}
-                            className="block rounded-lg px-3 py-1.5 text-sm text-muted-foreground hover:bg-muted hover:text-primary"
-                            onClick={() => setMobileOpen(false)}
-                          >
-                            {child.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </Container>
+        <div className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+          <button
+            type="button"
+            className="absolute inset-0 bg-foreground/40"
+            aria-label="Close menu"
+            onClick={() => setMobileOpen(false)}
+          />
+          <div className="absolute inset-y-0 right-0 z-10 flex w-[min(100%,22rem)] flex-col bg-white shadow-xl">
+            <div className="flex items-center justify-between border-b border-border px-5 py-4">
+              <span className="text-sm font-semibold tracking-[0.2em]">MENU</span>
+              <Button variant="ghost" size="icon" onClick={() => setMobileOpen(false)} aria-label="Close menu">
+                <X className="h-5 w-5" />
+              </Button>
+            </div>
+            <nav className="flex-1 overflow-y-auto px-3 py-4">
+              <ul className="space-y-1">
+                {navigationLinks.map((link) => (
+                  <li key={link.href + link.label}>
+                    <Link
+                      href={link.href}
+                      className="block rounded-md px-3 py-3 text-base font-medium"
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      {link.label}
+                    </Link>
+                    {link.children && (
+                      <ul className="mb-2 ml-3 space-y-1 border-l border-border pl-3">
+                        {link.children.map((child) => (
+                          <li key={child.href}>
+                            <Link
+                              href={child.href}
+                              className="block rounded-md px-3 py-2 text-sm text-muted-foreground hover:text-foreground"
+                              onClick={() => setMobileOpen(false)}
+                            >
+                              {child.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
         </div>
       )}
+
+      <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
     </header>
   );
 }

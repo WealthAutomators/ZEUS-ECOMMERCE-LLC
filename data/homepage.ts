@@ -1,20 +1,16 @@
-import {
-  Feature,
-  HeroSlide,
-  PromoBanner,
-} from "@/types";
+import { Feature, HeroSlide, PromoBanner } from "@/types";
 
 export const heroSlides: HeroSlide[] = [
   {
     id: "1",
-    image: "/hero/hero-1.jpg",
-    headline: "Everything Your Home Needs, All in One Place.",
+    image: "/hero/zeus-campaign.jpg",
+    headline: "Designed for How You Live Next",
     description:
-      "Shop electronics, home essentials, toys, beauty products, kitchen accessories and more at prices you'll love.",
-    ctaText: "Shop Collection",
+      "A Cupertino edit of useful objects for work, home, and the space between — selected for how they actually perform.",
+    ctaText: "Shop the Edit",
     ctaLink: "/shop",
-    secondaryCtaText: "Today's Deals",
-    secondaryCtaLink: "/shop?sale=true",
+    secondaryCtaText: "New Arrivals",
+    secondaryCtaLink: "/new-arrivals",
   },
 ];
 
@@ -22,7 +18,7 @@ export const features: Feature[] = [
   {
     id: "1",
     icon: "truck",
-    title: "Fast Shipping",
+    title: "Complimentary Shipping",
     description: "Free shipping on orders over $75. Delivered in 3–5 business days.",
   },
   {
@@ -41,104 +37,156 @@ export const features: Feature[] = [
     id: "4",
     icon: "headphones",
     title: "Customer Support",
-    description: "Our friendly team is available Mon–Fri to help with orders and questions.",
+    description: "Our team is available Mon–Fri, 9am–6pm PT, for orders and questions.",
   },
   {
     id: "5",
     icon: "star",
-    title: "Trusted Quality",
-    description: "Every product is carefully selected for quality, value, and reliability.",
+    title: "Considered Selection",
+    description: "Every product is chosen for design, usefulness, and how it lives day to day.",
   },
 ];
 
 export const dealsEndTime = new Date(Date.now() + 1000 * 60 * 60 * 18).toISOString();
 
 export const homepageDealsSlugs = [
-  "wireless-earbuds",
-  "electric-kettle",
-  "air-fryer",
-  "dog-bed",
-  "bath-towel-set",
-  "sunglasses-classic",
+  "standing-desk-lamp",
+  "precision-kitchen-scale",
 ] as const;
 
 export const homepageBestsellerSlugs = [
-  "wireless-earbuds",
-  "bluetooth-speaker",
-  "bath-towel-set",
+  "field-compact-projector",
+  "linen-bedding-set",
+  "canvas-weekender",
+  "hotel-stripe-towels",
+  "commuter-tumbler",
   "yoga-mat",
-  "kids-learning-tablet",
-  "coffee-grinder",
-  "dog-bed",
-  "electric-kettle",
+  "pour-over-set",
+  "leather-wallet",
 ] as const;
 
 export const homepageFeaturedSlugs = [
-  "wireless-earbuds",
-  "electric-kettle",
-  "bath-towel-set",
-  "kids-learning-tablet",
+  "field-compact-projector",
+  "linen-bedding-set",
+  "canvas-weekender",
+  "arc-floor-lamp",
+  "saffron-daypack",
   "standing-desk-lamp",
-  "air-fryer",
-  "yoga-mat",
-  "dog-bed",
-  "coffee-grinder",
-  "bluetooth-speaker",
+  "round-wall-mirror",
+  "minimal-wristwatch",
 ] as const;
 
 export const homepageNewArrivalSlugs = [
-  "stem-robot-kit",
-  "vitamin-c-serum-set",
-  "baby-monitor",
-  "foam-roller",
+  "field-compact-projector",
+  "window-task-lamp",
+  "weekly-field-planner",
+  "glass-vase-set",
+  "saffron-daypack",
+  "waxed-canvas-rucksack",
+  "everyday-tee-set",
 ] as const;
+
+export const homepageSmartEverydaySlugs = [
+  "weekly-field-planner",
+  "lined-desk-notebook",
+  "commuter-tumbler",
+  "leather-wallet",
+  "compact-led-flashlight",
+  "minimal-wristwatch",
+  "porcelain-studio-mug",
+  "window-task-lamp",
+] as const;
+
+export const homepageModernHomeSlugs = [
+  "linen-bedding-set",
+  "arc-floor-lamp",
+  "round-wall-mirror",
+  "quiet-wall-clock",
+  "ceramic-studio-planter",
+  "hotel-stripe-towels",
+  "knit-throw",
+  "reed-diffuser",
+] as const;
+
+export const homepageTravelSlugs = [
+  "canvas-weekender",
+  "saffron-daypack",
+  "waxed-canvas-rucksack",
+  "leather-field-messenger",
+  "trail-binoculars",
+  "round-picnic-throw",
+  "commuter-tumbler",
+  "field-flask",
+] as const;
+
+export const spotlightProductSlug = "field-compact-projector";
 
 export const promotionalBanner: PromoBanner = {
   id: "1",
-  title: "Upgrade Your Everyday Living",
+  title: "Carry Less. Arrive Ready.",
   description:
-    "Discover premium products for every room in your home, from smart electronics to comfortable essentials, all in one place.",
-  buttonText: "Shop Deals",
-  buttonLink: "/shop?sale=true",
-  image: "/banners/featured.jpg",
+    "Weekenders, daypacks, and the small tools that travel well — selected for the way California actually moves.",
+  buttonText: "Shop Travel",
+  buttonLink: "/categories/travel",
+  image: "/banners/campaign-secondary.jpg",
 };
 
 export const aboutSection = {
-  title: "Shopping Made Easy.",
+  title: "A quieter kind of useful.",
   description:
-    "AAM Partners LLC brings together quality products across multiple categories, helping families find everything they need in one trusted online marketplace. We focus on affordability, reliability, and a smooth shopping experience from browsing to checkout.",
+    "ZEUS ECOMMERCE LLC curates modern products around how people actually live and work — from Cupertino outward. We look for objects that are intelligent, well-made, and worth keeping.",
   checklist: [
-    "Wide selection across 12+ categories",
-    "Competitive prices on everyday essentials",
-    "Fast, reliable shipping nationwide",
-    "Dedicated customer support team",
+    "Selected for design and daily use",
+    "Balanced across technology, home, and travel",
+    "Complimentary shipping over $75",
+    "Support from a real team, Monday through Friday",
   ],
-  buttonText: "Learn More About Us",
+  buttonText: "Our Approach",
   buttonLink: "/about",
-  image: "/banners/about.jpg",
+  image: "/banners/philosophy.jpg",
 };
 
 export const featuredCollection = {
-  title: "Featured Products",
-  description:
-    "Hand-picked favorites across electronics, home, beauty, and more — everything you need in one marketplace.",
+  title: "Featured",
+  description: "Pieces with more presence — lighting, carry, and the objects we return to.",
   bannerImage: "/banners/featured.jpg",
-  categorySlug: "electronics",
+  categorySlug: "technology",
 };
 
 export const bestSellerTabs = [
   { label: "All", slug: "all" },
-  { label: "Electronics", slug: "electronics" },
-  { label: "Home & Kitchen", slug: "home-kitchen" },
-  { label: "Beauty", slug: "beauty" },
-  { label: "Sports", slug: "sports-outdoors" },
+  { label: "Technology", slug: "technology" },
+  { label: "Home", slug: "home" },
+  { label: "Travel", slug: "travel" },
+  { label: "Workspace", slug: "workspace" },
 ];
 
 export const newsletter = {
-  title: "Get Exclusive Deals Before Everyone Else",
-  description: "Subscribe for discounts, new arrivals, and weekly offers.",
-  placeholder: "Enter your email address",
+  title: "Notes from the edit",
+  description: "New arrivals, considered objects, and the occasional offer — no noise.",
+  placeholder: "Email address",
   buttonText: "Subscribe",
+};
+
+export const zeusEdit = {
+  kicker: "The Zeus Edit",
+  title: "Useful, intelligent, well-designed.",
+  statement:
+    "We sell products that earn their place: tools for work, objects for home, and the small systems that make everyday life feel more precise. Nothing ornamental. Nothing that does not perform.",
+};
+
+export const brandPhilosophy = {
+  kicker: "Why Zeus",
+  title: "Selected around real rooms, real desks, real days.",
+  body: "ZEUS ECOMMERCE LLC is a Cupertino retailer of modern products designed around how people actually live and work. We look for intelligence in the object — in the material, the proportion, and the way it behaves after the novelty fades.",
+  image: "/banners/philosophy.jpg",
+};
+
+export const promoStrip = {
+  title: "Complimentary shipping over $75",
+  description: "Orders within the contiguous United States. Easy 30-day returns.",
+  buttonText: "Shop All",
+  buttonLink: "/shop",
 };
 
 export const sortOptions = [

@@ -2,23 +2,30 @@ import { NavLink } from "@/types";
 import { categories } from "./categories";
 
 export const navigationLinks: NavLink[] = [
-  { label: "Home", href: "/" },
   { label: "Shop", href: "/shop" },
+  { label: "Technology", href: "/categories/technology" },
+  { label: "Home", href: "/categories/home" },
+  { label: "Workspace", href: "/categories/workspace" },
+  { label: "Travel", href: "/categories/travel" },
+  { label: "Everyday", href: "/categories/everyday" },
+  { label: "New Arrivals", href: "/new-arrivals" },
   {
-    label: "Categories",
+    label: "Collections",
     href: "/categories",
     children: categories.map((c) => ({
       label: c.name,
       href: `/categories/${c.slug}`,
     })),
   },
-  { label: "New Arrivals", href: "/new-arrivals" },
-  { label: "Best Sellers", href: "/best-sellers" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
 ];
 
 export const footerLinks = {
+  shop: [
+    { label: "All Products", href: "/shop" },
+    { label: "New Arrivals", href: "/new-arrivals" },
+    { label: "Best Sellers", href: "/best-sellers" },
+    { label: "On Sale", href: "/shop?sale=true" },
+  ],
   company: [
     { label: "About Us", href: "/about" },
     { label: "Contact Us", href: "/contact" },
@@ -30,6 +37,11 @@ export const footerLinks = {
     { label: "Returns", href: "/returns" },
     { label: "Shipping Policy", href: "/shipping" },
     { label: "Support", href: "/contact" },
+  ],
+  account: [
+    { label: "Account", href: "/profile" },
+    { label: "Wishlist", href: "/wishlist" },
+    { label: "Cart", href: "/cart" },
   ],
   legal: [
     { label: "Privacy Policy", href: "/privacy" },
