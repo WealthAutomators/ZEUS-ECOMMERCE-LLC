@@ -6,7 +6,7 @@ export const heroSlides: HeroSlide[] = [
     image: "/hero/zeus-campaign.jpg",
     headline: "Designed for How You Live Next",
     description:
-      "A Cupertino edit of useful objects for work, home, and the space between — selected for how they actually perform.",
+      "An edit of useful objects for work, home, and the space between — selected for how they actually perform.",
     ctaText: "Shop the Edit",
     ctaLink: "/shop",
     secondaryCtaText: "New Arrivals",
@@ -134,7 +134,7 @@ export const promotionalBanner: PromoBanner = {
 export const aboutSection = {
   title: "A quieter kind of useful.",
   description:
-    "ZEUS ECOMMERCE LLC curates modern products around how people actually live and work — from Cupertino outward. We look for objects that are intelligent, well-made, and worth keeping.",
+    "ZEUS ECOMMERCE LLC curates modern products around how people actually live and work. We look for objects that are intelligent, well-made, and worth keeping.",
   checklist: [
     "Selected for design and daily use",
     "Balanced across technology, home, and travel",
@@ -178,7 +178,7 @@ export const zeusEdit = {
 export const brandPhilosophy = {
   kicker: "Why Zeus",
   title: "Selected around real rooms, real desks, real days.",
-  body: "ZEUS ECOMMERCE LLC is a Cupertino retailer of modern products designed around how people actually live and work. We look for intelligence in the object — in the material, the proportion, and the way it behaves after the novelty fades.",
+  body: "ZEUS ECOMMERCE LLC is a retailer of modern products designed around how people actually live and work. We look for intelligence in the object — in the material, the proportion, and the way it behaves after the novelty fades.",
   image: "/banners/philosophy.jpg",
 };
 

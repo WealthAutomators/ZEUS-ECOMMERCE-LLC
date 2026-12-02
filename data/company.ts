@@ -3,15 +3,8 @@ export const company = {
   shortName: "ZEUS",
   tagline: "Modern Tools for How You Actually Live",
   description:
-    "ZEUS ECOMMERCE LLC is a Cupertino-based retailer of thoughtfully designed products for work, home, travel, and everyday life. We curate useful, intelligent pieces that feel as considered as they are practical.",
+    "ZEUS ECOMMERCE LLC is a retailer of thoughtfully designed products for work, home, travel, and everyday life. We curate useful, intelligent pieces that feel as considered as they are practical.",
   email: "zeusecommercellc@gmail.com",
-  address: {
-    street: "10642 Randy Ln",
-    city: "Cupertino",
-    state: "CA",
-    zip: "95014",
-    country: "United States",
-  },
   social: {
     instagram: "https://instagram.com/zeusecommercellc",
     facebook: "https://facebook.com/zeusecommercellc",

@@ -32,14 +32,14 @@ export default function AboutPage() {
           </div>
           <PageSection title="Our approach">
             <p>
-              ZEUS ECOMMERCE LLC was founded in Cupertino to sell products that feel as considered
+              ZEUS ECOMMERCE LLC was founded to sell products that feel as considered
               as the rooms and desks they live in. We look for intelligence in the object — in the
               material, the proportion, and the way it behaves after the novelty fades.
             </p>
             <p className="mt-4">
               The assortment is broad on purpose: technology, workspace, home, travel, and everyday
               essentials, edited so none of it feels like a gadget aisle or a lifestyle catalog.
-              Based at {company.address.street}, we ship nationwide and support every order from a
+              We ship nationwide and support every order from a
               real team.
             </p>
           </PageSection>
@@ -49,7 +49,7 @@ export default function AboutPage() {
           {[
             { icon: Layers, title: "An edited mix", desc: "Technology, home, travel, and personal objects in one considered store." },
             { icon: Award, title: "Design that works", desc: "Selected for material quality, proportion, and daily performance." },
-            { icon: Compass, title: "California-made sense", desc: "A Cupertino point of view: precise, useful, and quietly contemporary." },
+            { icon: Compass, title: "Considered sense", desc: "A clear point of view: precise, useful, and quietly contemporary." },
             { icon: Check, title: "Straightforward service", desc: "30-day returns, complimentary shipping over $75, and weekday support." },
           ].map(({ icon: Icon, title, desc }) => (
             <div key={title} className="border border-border bg-card p-6">
