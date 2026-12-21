@@ -7,8 +7,6 @@ This storefront is a branded duplicate of the existing demo ecommerce engine —
 ## Company
 
 **ZEUS ECOMMERCE LLC**  
-10642 Randy Ln  
-Cupertino, CA 95014  
 zeusecommercellc@gmail.com
 
 ## Tech Stack
