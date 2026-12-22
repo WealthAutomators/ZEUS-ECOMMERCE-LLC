@@ -66,6 +66,14 @@ export const categories: Category[] = [
     description: "Considered pieces ready to give.",
     productCount: products.filter((p) => p.categorySlug === "gifts").length,
   },
+  {
+    id: "9",
+    slug: "do-it-yourself",
+    name: "Do It Yourself",
+    image: "/categories/do-it-yourself.jpg",
+    description: "Hand tools and small hardware for repairs and weekend projects.",
+    productCount: products.filter((p) => p.categorySlug === "do-it-yourself").length,
+  },
 ];
 
 export function getCategoryBySlug(slug: string): Category | undefined {

@@ -80,7 +80,7 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-            <div className="mt-8 flex gap-4 text-sm text-muted-foreground">
+            <div className="mt-8 flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted-foreground">
               <a href={company.social.instagram} aria-label="Instagram" className="hover:text-foreground">
                 Instagram
               </a>

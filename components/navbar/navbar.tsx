@@ -66,7 +66,7 @@ export function Navbar() {
                 >
                   <Link
                     href={link.href}
-                    className="rounded-sm px-3 py-2 text-[13px] font-medium tracking-wide text-foreground/80 transition-colors hover:text-foreground"
+                    className="whitespace-nowrap rounded-sm px-1 py-2 text-[12px] tracking-tight font-medium text-foreground/80 xl:px-3 xl:text-[13px] xl:tracking-wide transition-colors hover:text-foreground"
                   >
                     {link.label}
                   </Link>

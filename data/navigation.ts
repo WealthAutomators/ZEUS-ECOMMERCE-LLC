@@ -8,6 +8,7 @@ export const navigationLinks: NavLink[] = [
   { label: "Workspace", href: "/categories/workspace" },
   { label: "Travel", href: "/categories/travel" },
   { label: "Everyday", href: "/categories/everyday" },
+  { label: "Do It Yourself", href: "/categories/do-it-yourself" },
   { label: "New Arrivals", href: "/new-arrivals" },
   {
     label: "Collections",

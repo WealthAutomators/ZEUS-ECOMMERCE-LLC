@@ -128,9 +128,9 @@ export function ProductReviews({ product }: ProductReviewsProps) {
         <div className="mt-8 grid gap-10 lg:grid-cols-[280px_1fr]">
           <div className="rounded-lg border border-border bg-white p-6">
             <div className="text-center">
-              <p className="text-4xl font-semibold text-foreground">{averageRating.toFixed(1)}</p>
+              <p className="text-4xl font-semibold text-foreground">{totalReviews > 0 ? averageRating.toFixed(1) : "–"}</p>
               <StarRating rating={averageRating} showCount={false} size="md" className="mt-2 justify-center" />
-              <p className="mt-2 text-sm text-muted-foreground">Based on {totalReviews} reviews</p>
+              <p className="mt-2 text-sm text-muted-foreground">{totalReviews > 0 ? `Based on ${totalReviews} reviews` : "No reviews yet"}</p>
             </div>
 
             <div className="mt-6 space-y-2">

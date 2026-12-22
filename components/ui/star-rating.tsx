@@ -10,6 +10,10 @@ interface StarRatingProps {
 }
 
 export function StarRating({ rating, reviews, size = "sm", showCount = true, className }: StarRatingProps) {
+  if (reviews === 0) {
+    return <p className={cn("text-xs text-muted-foreground", className)}>No reviews yet</p>;
+  }
+
   const starSize = size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4";
 
   return (

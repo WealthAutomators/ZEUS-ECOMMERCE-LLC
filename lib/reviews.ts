@@ -134,6 +134,9 @@ function formatDate(daysAgo: number): string {
 }
 
 export function generateReviewsForProduct(product: Product): ProductReview[] {
+  // Products listed without reviews stay empty until customers write some.
+  if (product.reviews === 0) return [];
+
   const productId = product.id;
   const seed = hashString(productId);
   const rand = seededRandom(seed);

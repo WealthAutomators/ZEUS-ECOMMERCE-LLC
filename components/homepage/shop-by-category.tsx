@@ -19,7 +19,7 @@ export function ShopByCategory() {
             All collections
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
           {categories.map((category, index) => (
             <motion.div
               key={category.id}
@@ -35,7 +35,7 @@ export function ShopByCategory() {
                     alt={category.name}
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    sizes="(max-width: 768px) 50vw, 25vw"
+                    sizes="(max-width: 768px) 50vw, 33vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-foreground/55 via-transparent to-transparent" />
                   <span className="absolute bottom-4 left-4 text-sm font-medium tracking-wide text-white md:text-base">
